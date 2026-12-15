@@ -63,7 +63,7 @@
 ## Решение по Rust
 
 Начать с прототипа общей логики, сохранив интерфейс на Flutter.
-В [clients/core](https://github.com/KitsuLAN/KitsuLAN/tree/main/clients/core)
+В [clients/core](https://github.com/KitsuLAN/KitsuLAN/tree/2c1f0406b58bb145cb5dad8b598a0ed7737366da/clients/core)
 уже есть Rust-модули `gateway`, `channels`, `model`, `files`, `download`.
 Первый эксперимент — воспроизвести на Android поток событий с повтором,
 разрывом и догонкой через узкий FFI-интерфейс. Ввод-вывод и жизненный цикл

@@ -12,7 +12,7 @@
 
 - [План адаптации и критерии первого релиза](docs/KITSULAN_MOBILE.md)
 - [Происхождение исходников и обновления](NOTICE.md)
-- [Контракты сервера](https://github.com/KitsuLAN/KitsuLAN/tree/main/proto/kitsulan)
+- [Базовые контракты сервера до Р405](https://github.com/KitsuLAN/KitsuLAN/tree/2c1f0406b58bb145cb5dad8b598a0ed7737366da/proto/kitsulan)
 
 Для работы с исходниками нужны оба закреплённых подмодуля. В чистой копии
 можно проверить структуру импорта и подготовить профиль без FCM и биллинга.
@@ -21,7 +21,7 @@
 git clone https://github.com/KitsuLAN/KitsuLAN_mobile.git
 cd KitsuLAN_mobile
 python3 tool/check_kitsulan_import.py
-git submodule update --init dart_sdk fluxer
+git submodule update --init --depth 1 dart_sdk fluxer
 bash tool/prepare_android_oss.sh
 ```
 

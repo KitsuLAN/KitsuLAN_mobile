@@ -85,3 +85,8 @@ packages/fluxer_billing/pubspec.lock
 packages/fluxer_voice/android/.cxx/
 # Widget Preview related
 .widget_preview/
+
+# Local Android signing material
+/android/app/debug.keystore
+*.jks
+*.keystore

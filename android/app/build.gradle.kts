@@ -134,26 +134,17 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    signingConfigs {
-        getByName("debug") {
-            storeFile = file("debug.keystore")
-            storePassword = "canary-debug"
-            keyAlias = "canary"
-            keyPassword = "canary-debug"
-        }
-    }
-
     defaultConfig {
-        applicationId = "com.fluxer"
+        applicationId = "io.github.kitsulan.mobile"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
-        manifestPlaceholders["appLabel"] = "Fluxer"
+        manifestPlaceholders["appLabel"] = "KitsuLAN"
         manifestPlaceholders["buildEnvironment"] = "stable"
         manifestPlaceholders["pushProvider"] = "fcm"
-        manifestPlaceholders["appIconAliasPrefix"] = "com.fluxer.MainActivity"
+        manifestPlaceholders["appIconAliasPrefix"] = "io.github.kitsulan.mobile.MainActivity"
         manifestPlaceholders["measureApiKey"] = ""
         manifestPlaceholders["measureApiUrl"] = measureApiUrl
     }
@@ -163,9 +154,9 @@ android {
             dimension = "environment"
             applicationIdSuffix = ".canary"
             versionNameSuffix = "-canary"
-            manifestPlaceholders["appLabel"] = "Fluxer Canary"
+            manifestPlaceholders["appLabel"] = "KitsuLAN Canary"
             manifestPlaceholders["buildEnvironment"] = "canary"
-            manifestPlaceholders["appIconAliasPrefix"] = "com.fluxer.canary.MainActivity"
+            manifestPlaceholders["appIconAliasPrefix"] = "io.github.kitsulan.mobile.canary.MainActivity"
             manifestPlaceholders["measureApiKey"] =
                 readMeasureAndroidApiKey(
                     environment = "canary",
@@ -175,7 +166,7 @@ android {
         }
         create("stable") {
             dimension = "environment"
-            manifestPlaceholders["appLabel"] = "Fluxer"
+            manifestPlaceholders["appLabel"] = "KitsuLAN"
             manifestPlaceholders["buildEnvironment"] = "stable"
             manifestPlaceholders["measureApiKey"] =
                 readMeasureAndroidApiKey(
@@ -186,7 +177,7 @@ android {
         }
         create("beta") {
             dimension = "environment"
-            manifestPlaceholders["appLabel"] = "Fluxer Beta"
+            manifestPlaceholders["appLabel"] = "KitsuLAN Beta"
             manifestPlaceholders["buildEnvironment"] = "beta"
             manifestPlaceholders["measureApiKey"] =
                 readMeasureAndroidApiKey(
@@ -221,7 +212,7 @@ android {
                     keyAlias = keystoreProperties["keyAlias"] as String
                     keyPassword = keystoreProperties["keyPassword"] as String
                 }
-                else -> signingConfigs.getByName("debug")
+                else -> null
             }
         }
     }

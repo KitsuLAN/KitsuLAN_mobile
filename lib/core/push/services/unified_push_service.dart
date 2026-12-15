@@ -367,12 +367,6 @@ class UnifiedPushService implements PushService {
     _endpointEvents.add(
       UnifiedPushEndpoint(instance: instance, endpoint: endpoint),
     );
-    if (kDebugMode) {
-      debugPrint(
-        '[UnifiedPushService] endpoint $instance '
-        '(temp=${endpoint.temporary}): ${endpoint.url}',
-      );
-    }
   }
 
   void _onRegistrationFailed(up.FailedReason reason, String instance) {
